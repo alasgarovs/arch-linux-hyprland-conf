@@ -1,63 +1,147 @@
-waybar
+# ============================================================
+# Official repo packages (pacman)
+# Install: make pacman
+# ============================================================
+
+# --- Hyprland core ---
+hyprland
 hyprpaper
 hyprlock
 hypridle
 hyprpicker
-swappy
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+waybar
+fuzzel
+mako
+polkit-kde-agent
+brightnessctl
+xdg-user-dirs
+sddm
+
+# --- Tray applets ---
+network-manager-applet
+blueman
+
+# --- Screenshots, recording, clipboard ---
 grim
 slurp
-cliphist
+swappy
 wl-clipboard
-otf-font-awesome
+cliphist
+
+# --- Audio ---
+pavucontrol
+pamixer
+
+# --- Fonts ---
 ttf-font-awesome
 ttf-jetbrains-mono
 ttf-jetbrains-mono-nerd
 ttf-arimo-nerd
-ttf-nerd-fonts-symbols
-ttf-nerd-fonts-symbols-mono
 ttf-firacode-nerd
 ttf-cascadia-code-nerd
+ttf-nerd-fonts-symbols
+ttf-nerd-fonts-symbols-mono
+
+# --- Themes and icons ---
 gtk4
+breeze
 breeze-gtk
 materia-gtk-theme
 papirus-icon-theme
-xdg-user-dirs
-brightnessctl
-pavucontrol
-pamixer
-polkit-kde-agent
-mako
-gvfs
-thunar-volman
-udisks2
-remmina
-freerdp
-virt-manager
-qemu-full
-putty
-kdiskmark
-qbittorrent
-keepassxc
-sqlitebrowser
-docker
 gnome-tweaks
-torbrowser-launcher
-tor
-libreoffice-still
-syncthing
-zip
-unzip
-tree
-fastfetch
+
+# --- KDE integration (Dolphin / Konsole) ---
+dolphin
+konsole
+okular
+kde-cli-tools
+plasma-integration
+archlinux-xdg-menu
+ark
+kimageformats
+qt6-imageformats
+
+# --- File management, disks, mounting ---
+gvfs
+udisks2
+fuseiso
 baobab
 gparted
-fuseiso
-fzf
+kdiskmark
+tree
+ncdu
+dust
+
+# --- Archives ---
+zip
+unzip
+7zip
+unrar
+
+# --- Converters: audio / video ---
+ffmpeg
+handbrake
+mediainfo
+yt-dlp
+
+# --- Converters: images ---
+imagemagick
+libheif
+libavif
+libjxl
+libwebp
+
+# --- Converters: documents ---
+libreoffice-still
+pandoc
+poppler
+ghostscript
+qpdf
+tesseract-data-eng
+
+# --- Media and documents ---
 vlc
-fuzzel
-konsole
-dolphin
-archlinux-xdg-menu
-plasma-integration
-breeze
-kde-cli-tools
+mpv
+
+# --- Shell and CLI tools ---
+fzf
+ripgrep
+fd
+bat
+jq
+parallel
+fastfetch
+btop
+neovim
+
+# --- Sync and transfer ---
+rsync
+rclone
+sshfs
+
+# --- Security and network ---
+openssh
+ufw
+wireguard-tools
+nmap
+wireshark-qt
+
+# --- Virtualization and containers ---
+qemu-full
+virt-manager
+docker
+
+# --- Remote access ---
+remmina
+freerdp
+putty
+
+# --- Network, privacy, sync apps ---
+qbittorrent
+syncthing
+keepassxc
+
+# --- Dev / data ---
+sqlitebrowser
