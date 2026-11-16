@@ -1,3 +1,14 @@
-anydesk-bin
-qimgv
+# ============================================================
+# AUR packages (yay)
+# Install: make yay
+# ============================================================
+
+# --- Hyprland extras ---
 wlogout
+
+# --- Image viewer ---
+qimgv
+
+# --- Remote access ---
+anydesk-bin
+
