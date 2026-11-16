@@ -4,21 +4,7 @@ This repository contains my personal configurations for the Hyprland desktop env
 
 ## ✨ What is Hyprland?
 
-[![Header](https://raw.githubusercontent.com/vaxerski/Hyprland/main/assets/header.svg)](https://github.com/hyprwm/Hyprland)
-
 Hyprland is a dynamic tiling Wayland compositor based on wlroots that doesn't sacrifice on its looks. It provides the latest Wayland features, is highly customizable, has all the eyecandy, the most powerful plugins, easy IPC, much more QoL stuff than other wlr-based compositors and more...
-
-## 📸 Screenshots
-<p align="center">
-  <img src="example/desktop.png" width="45%" />
-  <img src="example/files.png" width="45%" />
-</p>
-
-<p align="center">
-  <img src="example/terminal.png" width="45%" />
-  <img src="example/logout.png" width="45%" />
-</p>
-
 
 
 ## 🚀 Getting Started
