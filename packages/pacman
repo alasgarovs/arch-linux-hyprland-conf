@@ -145,3 +145,7 @@ keepassxc
 
 # --- Dev / data ---
 sqlitebrowser
+
+# --- Android ---
+android-tools
+android-udev
