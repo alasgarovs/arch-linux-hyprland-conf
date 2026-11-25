@@ -3,7 +3,6 @@
 ------------------
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
--- hl.monitor({output   = "", mode     = "preferred", position = "auto", scale    = "auto",})
 
 
 hl.monitor({
@@ -14,7 +13,7 @@ hl.monitor({
 })
 
 hl.monitor({
-    output = "DP-1",
+    output = "",
     mode = "1920x1080@100",
     position = "auto",
     scale = 1
@@ -55,10 +54,26 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+
+-- Qt / KDE apps (xcb fallback so apps without the Wayland plugin still start)
 hl.env("QT_QPA_PLATFORMTHEME", "kde")
-hl.env("QT_QPA_PLATFORM", "wayland")
+hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
+hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
+
+-- GTK, Electron (VS Code, Discord, Chrome...), Firefox, SDL
+hl.env("GDK_BACKEND", "wayland,x11,*")
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+hl.env("MOZ_ENABLE_WAYLAND", "1")
+hl.env("SDL_VIDEODRIVER", "wayland,x11")
+
+-- Intel video acceleration (Iris Xe)
+hl.env("LIBVA_DRIVER_NAME", "iHD")
+
+-- Session
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+hl.env("XDG_SESSION_TYPE", "wayland")
+hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 hl.env("XDG_MENU_PREFIX", "arch-")
 
 -----------------------
@@ -87,8 +102,8 @@ hl.env("XDG_MENU_PREFIX", "arch-")
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
     general = {
-        gaps_in  = 5,
-        gaps_out = 5,
+        gaps_in  = 2,
+        gaps_out = 0,
 
         border_size = 1,
 
@@ -111,28 +126,17 @@ hl.config({
         rounding       = 10,
         rounding_power = 2,
 
-        -- Change transparency of focused and unfocused windows
+        -- Full opacity = no extra compositing work
         active_opacity   = 1.0,
-        inactive_opacity = 0.92,
+        inactive_opacity = 1.0,
 
+        -- Shadows and blur disabled for smooth rendering
         shadow = {
-            enabled      = true,
-            range        = 10,
-            render_power = 3,
-            color        = 0xdd1a1a1a, -- was rgba(1a1a1add)
+            enabled = false,
         },
 
         blur = {
-            enabled           = true,
-            size              = 2,
-            passes            = 4,
-            new_optimizations = true,
-            xray              = true,
-            ignore_opacity    = true,
-
-            vibrancy   = 0.2,
-            contrast   = 1.0,
-            brightness = 1.0,
+            enabled = false,
         },
     },
 
@@ -148,10 +152,10 @@ hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}   
 hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1}    } })
 hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}     } })
 
--- Animations
+-- Animations (shortened a bit for a snappier feel)
 hl.animation({ leaf = "global",        enabled = true, speed = 10,   bezier = "default" })
 hl.animation({ leaf = "border",        enabled = true, speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true, speed = 4.79, bezier = "easeOutQuint" })
+hl.animation({ leaf = "windows",       enabled = true, speed = 3,    bezier = "easeOutQuint" })
 hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4.1,  bezier = "easeOutQuint", style = "popin 87%" })
 hl.animation({ leaf = "windowsOut",    enabled = true, speed = 1.49, bezier = "linear",       style = "popin 87%" })
 hl.animation({ leaf = "fadeIn",        enabled = true, speed = 1.73, bezier = "almostLinear" })
@@ -162,7 +166,7 @@ hl.animation({ leaf = "layersIn",      enabled = true, speed = 4,    bezier = "e
 hl.animation({ leaf = "layersOut",     enabled = true, speed = 1.5,  bezier = "linear",       style = "fade" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspaces",    enabled = true, speed = 1.5,  bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "zoomFactor",    enabled = true, speed = 7,    bezier = "quick" })
@@ -206,6 +210,19 @@ hl.config({
         disable_hyprland_logo    = true,
         disable_splash_rendering = true,
         background_color         = 0xff1e1e2e, -- was rgba(1e1e2eff)
+
+        -- Variable refresh rate: 0 = off. Try 1 if your MSI monitor supports
+        -- FreeSync / Adaptive Sync (may flicker on some panels).
+        vrr = 0,
+    },
+
+    render = {
+        direct_scanout = 0,
+    },
+
+    xwayland = {
+        -- Stops XWayland apps from looking blurry at fractional scale
+        force_zero_scaling = true,
     },
 })
 
@@ -265,7 +282,7 @@ hl.bind(mainMod .. " + M",       hl.dsp.exec_cmd("wlogout --protocol layer-shell
 hl.bind(mainMod .. " + Q",       hl.dsp.window.close())
 hl.bind(mainMod .. " + V",       hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P",       hl.dsp.window.pseudo())
-hl.bind("ALT + F",               hl.dsp.window.fullscreen()) -- verify: see note in chat
+hl.bind("ALT + F",               hl.dsp.window.fullscreen())
 
 -- Scripts / utilities
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/.config/scripts/restart_waybar.sh"))
@@ -317,19 +334,20 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 
--- Per-app opacity (absolute values, not multiplied)
+-- Per-app opacity: fully opaque, since transparency without blur is
+-- harder to read and costs extra compositing work.
 hl.window_rule({
     name  = "opacity-dolphin",
     match = { class = "^(org\\.kde\\.dolphin)$" },
 
-    opacity = "0.90 override 0.80 override",
+    opacity = "1.0 override 1.0 override",
 })
 
 hl.window_rule({
     name  = "opacity-konsole",
     match = { class = "^(org\\.kde\\.konsole)$" },
 
-    opacity = "0.90 override 0.80 override",
+    opacity = "1.0 override 1.0 override",
 })
 
 hl.window_rule({
